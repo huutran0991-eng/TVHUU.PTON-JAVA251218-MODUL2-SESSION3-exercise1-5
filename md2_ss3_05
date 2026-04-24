@@ -1,0 +1,41 @@
+-- ① 講師テーブル (Teachers)
+CREATE TABLE teachers (
+    teacher_id VARCHAR(10) PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE
+);
+
+-- ② コーステーブル (Courses) - teachersとの1:N関係
+CREATE TABLE courses (
+    course_id VARCHAR(10) PRIMARY KEY,
+    course_name VARCHAR(100) NOT NULL,
+    description TEXT,
+    price DECIMAL(10, 2) NOT NULL,
+    teacher_id VARCHAR(10),
+    FOREIGN KEY (teacher_id) REFERENCES teachers(teacher_id)
+);
+
+-- ③ 受講生テーブル (Students)
+CREATE TABLE students (
+    student_id VARCHAR(10) PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE
+);
+
+-- ④ 受講登録テーブル (Enrollments) - coursesとstudentsの中間テーブル (N:N)
+CREATE TABLE enrollments (
+    student_id VARCHAR(10),
+    course_id VARCHAR(10),
+    enroll_date DATE DEFAULT (CURRENT_DATE),
+    PRIMARY KEY (student_id, course_id),
+    FOREIGN KEY (student_id) REFERENCES students(student_id),
+    FOREIGN KEY (course_id) REFERENCES courses(course_id)
+);
+
+-- ⑤ 制約の追加 (ALTER TABLE)
+-- コース価格が0より大きいことを保証する
+ALTER TABLE courses
+ADD CONSTRAINT chk_price CHECK (price > 0);
+
+-- ⑥ テーブルの削除 (DROP TABLE)
+DROP TABLE enrollments;

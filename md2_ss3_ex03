@@ -1,0 +1,27 @@
+-- ① 注文テーブル (Orders)
+CREATE TABLE orders (
+    order_id VARCHAR(20) PRIMARY KEY,
+    order_date DATETIME NOT NULL,
+    total_amount DECIMAL(15, 2)
+);
+
+-- ② 商品テーブル (Products)
+CREATE TABLE products (
+    product_id VARCHAR(20) PRIMARY KEY,
+    product_name VARCHAR(255) NOT NULL,
+    price DECIMAL(15, 2) NOT NULL
+);
+
+-- ③ 注文明細テーブル (Order_items) - 中間テーブル
+CREATE TABLE order_items (
+    order_id VARCHAR(20),
+    product_id VARCHAR(20),
+    quantity INT NOT NULL,
+    
+    -- 複合主キー: 1つの注文内で商品が重複するのを防ぐ
+    PRIMARY KEY (order_id, product_id),
+    
+    -- 外部キー: 親テーブルとの紐付け
+    FOREIGN KEY (order_id) REFERENCES orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES products(product_id)
+);

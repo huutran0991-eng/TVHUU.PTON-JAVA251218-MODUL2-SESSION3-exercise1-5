@@ -1,0 +1,18 @@
+-- ① テーブルの作成 (CREATE TABLE)
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY, -- 自動で増えるID (主キー)
+    username VARCHAR(50) NOT NULL UNIQUE,   -- 重複禁止 (UNIQUE)
+    password VARCHAR(255) NOT NULL,         -- 空禁止 (NOT NULL)
+    email VARCHAR(100) NOT NULL UNIQUE,     -- 重複禁止 (UNIQUE)
+    status VARCHAR(20) DEFAULT 'active'     -- 初期値設定 (DEFAULT)
+);
+
+-- ② 制約の追加 (ALTER TABLE)
+-- 状態（status）が 'active' か 'inactive' のいずれかであることを保証する
+ALTER TABLE users
+ADD CONSTRAINT chk_status 
+CHECK (status IN ('active', 'inactive'));
+
+-- ③ テーブルの削除 (DROP TABLE)
+-- 必要に応じて実行してください
+ DROP TABLE users;

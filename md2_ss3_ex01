@@ -1,0 +1,24 @@
+-- [ classes ] (1)  ----------  (N) [ students ]
+  -----------                      ------------
+ -- class_id (PK)  <---------------  student_id (PK)
+ -- class_name                       full_name
+     --                              email
+        --                           class_id (FK) 
+-- ① 親テーブル: クラス (classes)
+CREATE TABLE classes (
+    class_id VARCHAR(10) PRIMARY KEY,       -- クラスID (主キー)
+    class_name VARCHAR(50) NOT NULL         -- クラス名 (必須)
+);
+
+-- ② 子テーブル: 学生 (students)
+CREATE TABLE students (
+    student_id VARCHAR(10) PRIMARY KEY,     -- 学生ID (主キー)
+    full_name VARCHAR(100) NOT NULL,        -- 氏名 (必須)
+    email VARCHAR(100) UNIQUE,              -- メールアドレス (重複不可)
+    class_id VARCHAR(10) NOT NULL,          -- クラスID (外部キー)
+
+    -- 外部キー制約の設定
+    -- studentsテーブルのclass_idを、classesテーブルのclass_idに紐付ける
+  CONSTRAINT fk_student_belongs_to_class
+  FOREIGN KEY (class_id) REFERENCES classes(class_id)
+);
